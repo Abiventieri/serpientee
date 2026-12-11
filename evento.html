@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Evento | El Club de la Serpiente</title>
+
+    <link rel="stylesheet" href="evento.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <header class="evento-header">
+
+        <a href="index.html" class="evento-logo">
+            <img src="img/logo-blanco_cdls.png" alt="El Club de la Serpiente">
+        </a>
+
+        <a href="index.html" class="volver">
+            VOLVER A LA WEB
+        </a>
+
+    </header>
+
+
+    <!-- =========================
+         INFO DEL EVENTO
+    ========================= -->
+
+    <main class="evento-contenedor">
+
+        <section class="evento-portada">
+
+            <p class="evento-etiqueta">EL CLUB DE LA SERPIENTE PRESENTA</p>
+
+            <h1 id="evento-nombre">NOMBRE DEL EVENTO</h1>
+
+            <div class="evento-linea"></div>
+
+            <p id="evento-fecha" class="evento-fecha"></p>
+
+        </section>
+
+
+        <!-- DESCRIPCION -->
+
+        <section class="evento-descripcion">
+
+            <h2>UNA NOCHE FUERA DE LO COMÚN</h2>
+
+            <p id="evento-texto"></p>
+
+        </section>
+
+
+        <!-- DATOS DEL EVENTO -->
+
+        <section class="evento-datos">
+
+            <div class="dato">
+                <span>FECHA</span>
+                <p id="dato-fecha"></p>
+            </div>
+
+            <div class="dato">
+                <span>UBICACIÓN</span>
+                <p id="dato-lugar"></p>
+            </div>
+
+            <div class="dato">
+                <span>HORARIO</span>
+                <p id="dato-horario"></p>
+            </div>
+
+            <div class="dato">
+                <span>EDAD</span>
+                <p>MAYORES DE 18 AÑOS</p>
+            </div>
+
+        </section>
+
+
+        <!-- COMPRA DE ENTRADAS -->
+
+        <section class="evento-compra">
+
+            <h2>FORMÁ PARTE DEL RITUAL</h2>
+
+            <p>
+                Conseguí tu entrada y preparate para vivir
+                una noche en El Club de la Serpiente.
+            </p>
+
+            <div class="evento-precio">
+
+                <span>ENTRADA GENERAL</span>
+
+                <h3 id="evento-precio"></h3>
+
+            </div>
+
+            <a href="pago.html" id="boton-compra">
+                COMPRAR ENTRADA
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer class="evento-footer">
+
+        <p>EL CLUB DE LA SERPIENTE</p>
+
+        <a href="index.html">VOLVER AL INICIO</a>
+
+    </footer>
+
+
+    <!-- =========================
+         INFORMACION DINAMICA
+    ========================= -->
+
+    <script>
+
+        const eventos = {
+
+            plaza: {
+                nombre: "PLAZA DE LA MÚSICA",
+                fecha: "10 DE OCTUBRE",
+                lugar: "PLAZA DE LA MÚSICA",
+                horario: "23:59 HS",
+                precio: "$ 25.000",
+                texto: "Una noche para dejarse llevar por el sonido y la energía de la pista. El Club de la Serpiente llega a Plaza de la Música con una selección de clásicos disco, pop y sonidos electrónicos para bailar hasta el final."
+            },
+
+            kita: {
+                nombre: "KITA LUJAN",
+                fecha: "10 DE OCTUBRE",
+                lugar: "KITA LUJAN",
+                horario: "23:59 HS",
+                precio: "$ 25.000",
+                texto: "El ritual llega a Kita Luján. Una noche atravesada por la música, el movimiento y las apariciones de los Genios. Una experiencia para encontrarse, bailar y dejarse llevar."
+            },
+
+            halloween: {
+                nombre: "HALLOWEEN - THE BOW",
+                fecha: "30 DE OCTUBRE",
+                lugar: "THE BOW",
+                horario: "23:59 HS",
+                precio: "$ 30.000",
+                texto: "Una edición especial de Halloween. La oscuridad, la música y los personajes del Club se encuentran en una noche donde nada sucede de manera convencional. Vení a formar parte de un ritual diferente."
+            },
+
+            bahia: {
+                nombre: "BAHIA BLANCA",
+                fecha: "PRÓXIMAMENTE",
+                lugar: "BAHÍA BLANCA",
+                horario: "A CONFIRMAR",
+                precio: "A CONFIRMAR",
+                texto: "El Club de la Serpiente prepara su llegada a Bahía Blanca. Muy pronto vamos a compartir todos los detalles de esta nueva fecha."
+            }
+
+        };
+
+
+        // BUSCAR QUE EVENTO SE SELECCIONO
+
+        const parametros = new URLSearchParams(window.location.search);
+
+        const eventoSeleccionado = parametros.get("evento");
+
+        const evento = eventos[eventoSeleccionado];
+
+
+        // MOSTRAR LA INFORMACION DEL EVENTO
+
+        if (evento) {
+
+            document.getElementById("evento-nombre").textContent = evento.nombre;
+
+            document.getElementById("evento-fecha").textContent = evento.fecha;
+
+            document.getElementById("evento-texto").textContent = evento.texto;
+
+            document.getElementById("dato-fecha").textContent = evento.fecha;
+
+            document.getElementById("dato-lugar").textContent = evento.lugar;
+
+            document.getElementById("dato-horario").textContent = evento.horario;
+
+            document.getElementById("evento-precio").textContent = evento.precio;
+
+            document.title = evento.nombre + " | El Club de la Serpiente";
+
+            // ENVIAR EL EVENTO A LA PAGINA DE PAGOS
+
+            document.getElementById("boton-compra").href =
+                "pago.html?evento=" + eventoSeleccionado;
+
+        } else {
+
+            document.getElementById("evento-nombre").textContent = "EVENTO NO ENCONTRADO";
+
+            document.getElementById("evento-texto").textContent =
+                "No pudimos encontrar la información de este evento.";
+
+            document.getElementById("boton-compra").style.display = "none";
+            document.getElementById("boton-compra").removeAttribute("href");
+
+        }
+
+    </script>
+
+</body>
+</html>

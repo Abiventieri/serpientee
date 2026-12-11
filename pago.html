@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar compra - El Club de la Serpiente</title>
+    <link rel="stylesheet" href="pago.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="pago-header">
+
+        <a href="index.html">
+            <img src="img/logo-blanco_cdls.png" alt="El Club de la Serpiente">
+        </a>
+
+        <a href="index.html">VOLVER A LA WEB</a>
+
+    </header>
+
+
+    <main class="pago-contenedor">
+
+        <h1>FINALIZAR COMPRA</h1>
+
+
+        <!-- ETAPAS -->
+
+        <section class="pago-etapas">
+
+            <div class="etapa etapa-activa" id="etapa-1">
+                <span>01</span>
+                <p>DATOS</p>
+            </div>
+
+            <div class="etapa" id="etapa-2">
+                <span>02</span>
+                <p>PAGO</p>
+            </div>
+
+            <div class="etapa" id="etapa-3">
+                <span>03</span>
+                <p>CONFIRMACIÓN</p>
+            </div>
+
+        </section>
+
+
+        <!-- RESUMEN DE COMPRA -->
+
+        <section class="pago-resumen">
+
+            <h2>RESUMEN DE TU COMPRA</h2>
+
+            <div class="resumen-evento">
+
+                <div class="resumen-info">
+
+                    <p class="resumen-fecha" id="pago-fecha"></p>
+
+                    <h3 id="pago-nombre">CARGANDO EVENTO...</h3>
+
+                    <p>ENTRADA GENERAL</p>
+
+                </div>
+
+                <div class="resumen-precio">
+
+                    <p>CANTIDAD: 1</p>
+
+                    <h3 id="pago-precio"></h3>
+
+                </div>
+
+            </div>
+
+            <div class="resumen-total">
+
+                <p>TOTAL A PAGAR</p>
+
+                <h3 id="pago-total"></h3>
+
+            </div>
+
+            <p id="pago-aviso"></p>
+
+        </section>
+
+
+        <!-- PASO 1: DATOS PERSONALES -->
+
+        <section class="pago-paso" id="paso-datos-personales">
+
+            <div class="pago-datos">
+
+                <h2>DATOS PERSONALES</h2>
+
+                <p class="pago-descripcion">
+                    Completá tus datos para continuar con la compra.
+                </p>
+
+                <form id="formulario-datos-personales">
+
+                    <div class="campo-pago">
+
+                        <label for="nombre-completo">
+                            NOMBRE Y APELLIDO
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombre-completo"
+                            name="nombre"
+                            placeholder="Ingresá tu nombre completo"
+                            autocomplete="name"
+                            pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]+"
+                            title="Ingresá únicamente letras y espacios."
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo-pago">
+
+                        <label for="correo">
+                            CORREO ELECTRÓNICO
+                        </label>
+
+                        <input
+                            type="email"
+                            id="correo"
+                            name="correo"
+                            placeholder="Ingresá tu correo electrónico"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo-pago">
+
+                        <label for="telefono">
+                            TELÉFONO
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="telefono"
+                            name="telefono"
+                            placeholder="Ingresá tu número de teléfono"
+                            autocomplete="tel"
+                            inputmode="numeric"
+                            pattern="[0-9]+"
+                            title="Ingresá únicamente números."
+                            required
+                        >
+
+                    </div>
+
+
+                    <button type="submit" class="pago-boton">
+                        CONTINUAR AL PAGO
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- PASO 2: MEDIOS DE PAGO -->
+
+        <section class="pago-paso pago-metodos" id="paso-pago" hidden>
+
+            <h2>MEDIO DE PAGO</h2>
+
+            <div class="pago-opciones">
+
+                <label>
+                    <input
+                        type="radio"
+                        name="metodo-pago"
+                        value="tarjeta"
+                        checked
+                    >
+                    Tarjeta de crédito / débito
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="metodo-pago"
+                        value="mercadopago"
+                    >
+                    Mercado Pago
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="metodo-pago"
+                        value="transferencia"
+                    >
+                    Transferencia bancaria
+                </label>
+
+            </div>
+
+
+            <div class="pago-datos">
+
+                <h2 id="titulo-datos-pago">DATOS DE LA TARJETA</h2>
+
+                <form id="formulario-pago">
+
+                    <div class="campo-pago">
+
+                        <label for="titular">
+                            TITULAR DE LA TARJETA
+                        </label>
+
+                        <input
+                            type="text"
+                            id="titular"
+                            name="titular"
+                            placeholder="Nombre y apellido"
+                            autocomplete="cc-name"
+                            pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]+"
+                            title="Ingresá únicamente letras y espacios."
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo-pago">
+
+                        <label for="numero-tarjeta">
+                            NÚMERO DE TARJETA
+                        </label>
+
+                        <input
+                            type="text"
+                            id="numero-tarjeta"
+                            placeholder="0000 0000 0000 0000"
+                            maxlength="19"
+                            inputmode="numeric"
+                            autocomplete="cc-number"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="pago-campos-dobles">
+
+                        <div class="campo-pago">
+
+                            <label for="vencimiento">
+                                VENCIMIENTO
+                            </label>
+
+                            <input
+                                type="text"
+                                id="vencimiento"
+                                placeholder="MM/AA"
+                                maxlength="5"
+                                inputmode="numeric"
+                                autocomplete="cc-exp"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="campo-pago">
+
+                            <label for="codigo">
+                                CÓDIGO DE SEGURIDAD
+                            </label>
+
+                            <input
+                                type="text"
+                                id="codigo"
+                                placeholder="123"
+                                maxlength="4"
+                                inputmode="numeric"
+                                autocomplete="cc-csc"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="pago-boton">
+                        CONFIRMAR PAGO
+                    </button>
+
+                </form>
+
+
+                <!-- BOTÓN PARA OTROS MEDIOS DE PAGO -->
+
+                <button
+                    type="button"
+                    class="pago-boton"
+                    id="confirmar-pago-alternativo"
+                    hidden
+                >
+                    CONFIRMAR PAGO
+                </button>
+
+
+                <button
+                    type="button"
+                    class="pago-volver"
+                    id="volver-datos"
+                >
+                    VOLVER A MIS DATOS
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PASO 3: CONFIRMACIÓN -->
+
+        <section
+            class="pago-paso pago-confirmacion"
+            id="paso-confirmacion"
+            hidden
+        >
+
+            <div class="pago-datos">
+
+                <h2>¡TU COMPRA FUE REALIZADA CON ÉXITO!</h2>
+
+                <p class="pago-descripcion">
+                    Tu compra fue confirmada correctamente.
+                    Ya podés consultar los detalles y tus entradas
+                    desde la sección Mis compras.
+                </p>
+
+                <a href="mis-compras.html" class="pago-boton">
+                    VER EN MIS COMPRAS
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // INFORMACIÓN DE LOS EVENTOS
+
+        const eventos = {
+
+            plaza: {
+                nombre: "PLAZA DE LA MÚSICA",
+                fecha: "10 DE OCTUBRE",
+                precio: "$ 25.000",
+                disponible: true
+            },
+
+            kita: {
+                nombre: "KITA LUJAN",
+                fecha: "10 DE OCTUBRE",
+                precio: "$ 25.000",
+                disponible: true
+            },
+
+            halloween: {
+                nombre: "HALLOWEEN - THE BOW",
+                fecha: "30 DE OCTUBRE",
+                precio: "$ 30.000",
+                disponible: true
+            },
+
+            bahia: {
+                nombre: "BAHÍA BLANCA",
+                fecha: "PRÓXIMAMENTE",
+                precio: "A CONFIRMAR",
+                disponible: false
+            }
+
+        };
+
+
+        // OBTENER EVENTO DESDE LA URL
+
+        const parametros = new URLSearchParams(window.location.search);
+
+        const eventoSeleccionado = parametros.get("evento");
+
+        const evento = eventos[eventoSeleccionado];
+
+
+        // ELEMENTOS DE LA PÁGINA
+
+        const nombreEvento = document.getElementById("pago-nombre");
+
+        const fecha = document.getElementById("pago-fecha");
+
+        const precio = document.getElementById("pago-precio");
+
+        const total = document.getElementById("pago-total");
+
+        const aviso = document.getElementById("pago-aviso");
+
+
+        const pasoDatos = document.getElementById(
+            "paso-datos-personales"
+        );
+
+        const pasoPago = document.getElementById("paso-pago");
+
+        const pasoConfirmacion = document.getElementById(
+            "paso-confirmacion"
+        );
+
+
+        const formularioDatos = document.getElementById(
+            "formulario-datos-personales"
+        );
+
+        const formularioPago = document.getElementById(
+            "formulario-pago"
+        );
+
+
+        // ACTUALIZAR ETAPAS
+
+        function actualizarEtapa(numero) {
+
+            document.querySelectorAll(".pago-etapas .etapa").forEach(
+                function(etapa, indice) {
+
+                    etapa.classList.toggle(
+                        "etapa-activa",
+                        indice + 1 === numero
+                    );
+
+                }
+            );
+
+        }
+
+
+        // MOSTRAR INFORMACIÓN DEL EVENTO
+
+        if (evento) {
+
+            nombreEvento.textContent = evento.nombre;
+
+            fecha.textContent = evento.fecha;
+
+            precio.textContent = evento.precio;
+
+            total.textContent = evento.precio;
+
+            document.title = "Pago - " + evento.nombre;
+
+
+            if (!evento.disponible) {
+
+                aviso.textContent =
+                    "Las entradas para este evento todavía no están disponibles.";
+
+                pasoDatos.hidden = true;
+
+                pasoPago.hidden = true;
+
+            }
+
+        } else {
+
+            nombreEvento.textContent = "EVENTO NO ENCONTRADO";
+
+            aviso.textContent =
+                "No pudimos encontrar la información de esta compra. Volvé a la página de eventos e intentá nuevamente.";
+
+            pasoDatos.hidden = true;
+
+            pasoPago.hidden = true;
+
+        }
+
+
+        // DATOS PERSONALES
+
+        const nombreCompleto = document.getElementById(
+            "nombre-completo"
+        );
+
+        const correo = document.getElementById("correo");
+
+        const telefono = document.getElementById("telefono");
+
+
+        // SOLO LETRAS EN EL NOMBRE
+
+        nombreCompleto.addEventListener("input", function() {
+
+            this.value = this.value.replace(
+                /[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]/g,
+                ""
+            );
+
+        });
+
+
+        // SOLO NÚMEROS EN EL TELÉFONO
+
+        telefono.addEventListener("input", function() {
+
+            this.value = this.value.replace(/\D/g, "");
+
+        });
+
+
+        // CONTINUAR AL PAGO
+
+        formularioDatos.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (!formularioDatos.checkValidity()) {
+
+                formularioDatos.reportValidity();
+
+                return;
+
+            }
+
+            pasoDatos.hidden = true;
+
+            pasoPago.hidden = false;
+
+            actualizarEtapa(2);
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+
+        // VOLVER A DATOS PERSONALES
+
+        document.getElementById("volver-datos").addEventListener(
+            "click",
+            function() {
+
+                pasoPago.hidden = true;
+
+                pasoDatos.hidden = false;
+
+                actualizarEtapa(1);
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            }
+        );
+
+
+        // MEDIOS DE PAGO
+
+        const opcionesPago = document.querySelectorAll(
+            'input[name="metodo-pago"]'
+        );
+
+        const tituloDatosPago = document.getElementById(
+            "titulo-datos-pago"
+        );
+
+        const botonPagoAlternativo = document.getElementById(
+            "confirmar-pago-alternativo"
+        );
+
+
+        opcionesPago.forEach(function(opcion) {
+
+            opcion.addEventListener("change", function() {
+
+                if (this.value === "tarjeta") {
+
+                    tituloDatosPago.textContent = "DATOS DE LA TARJETA";
+
+                    formularioPago.style.display = "flex";
+
+                    botonPagoAlternativo.hidden = true;
+
+                }
+
+                else if (this.value === "mercadopago") {
+
+                    tituloDatosPago.textContent = "PAGO CON MERCADO PAGO";
+
+                    formularioPago.style.display = "none";
+
+                    botonPagoAlternativo.hidden = false;
+
+                }
+
+                else if (this.value === "transferencia") {
+
+                    tituloDatosPago.textContent = "DATOS PARA LA TRANSFERENCIA";
+
+                    formularioPago.style.display = "none";
+
+                    botonPagoAlternativo.hidden = false;
+
+                }
+
+            });
+
+        });
+
+
+        // CAMPOS DE TARJETA
+
+        const titularTarjeta = document.getElementById("titular");
+
+        const numeroTarjeta = document.getElementById(
+            "numero-tarjeta"
+        );
+
+        const vencimiento = document.getElementById("vencimiento");
+
+        const codigo = document.getElementById("codigo");
+
+
+        // TITULAR: SOLO LETRAS
+
+        titularTarjeta.addEventListener("input", function() {
+
+            this.value = this.value.replace(
+                /[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]/g,
+                ""
+            );
+
+        });
+
+
+        // NÚMERO DE TARJETA
+
+        numeroTarjeta.addEventListener("input", function() {
+
+            let numeros = this.value.replace(/\D/g, "");
+
+            numeros = numeros.slice(0, 16);
+
+            this.value = numeros.replace(/(.{4})/g, "$1 ").trim();
+
+        });
+
+
+        // VENCIMIENTO
+
+        vencimiento.addEventListener("input", function() {
+
+            let numeros = this.value.replace(/\D/g, "");
+
+            numeros = numeros.slice(0, 4);
+
+            if (numeros.length > 2) {
+
+                numeros = numeros.slice(0, 2) + "/" + numeros.slice(2);
+
+            }
+
+            this.value = numeros;
+
+        });
+
+
+        // CÓDIGO DE SEGURIDAD
+
+        codigo.addEventListener("input", function() {
+
+            this.value = this.value.replace(/\D/g, "").slice(0, 4);
+
+        });
+
+
+        // FINALIZAR COMPRA Y GUARDARLA
+
+        function confirmarCompra(metodoPago) {
+
+            const nuevaCompra = {
+
+                id: "CDLS-" + Date.now(),
+
+                evento: evento.nombre,
+
+                fechaEvento: evento.fecha,
+
+                precio: evento.precio,
+
+                cantidad: 1,
+
+                nombre: nombreCompleto.value.trim(),
+
+                correo: correo.value.trim(),
+
+                telefono: telefono.value.trim(),
+
+                metodoPago: metodoPago,
+
+                fechaCompra: new Date().toLocaleDateString(
+                    "es-AR",
+                    {
+                        day: "2-digit",
+                        month: "long",
+                        year: "numeric"
+                    }
+                ),
+
+                timestamp: Date.now()
+
+            };
+
+
+            // RECUPERAR COMPRAS ANTERIORES
+
+            let compras = [];
+
+            try {
+
+                compras = JSON.parse(
+                    localStorage.getItem("comprasCDLS") || "[]"
+                );
+
+            } catch (error) {
+
+                compras = [];
+
+            }
+
+
+            // GUARDAR LA NUEVA COMPRA
+
+            compras.push(nuevaCompra);
+
+            localStorage.setItem(
+                "comprasCDLS",
+                JSON.stringify(compras)
+            );
+
+
+            // MOSTRAR CONFIRMACIÓN
+
+            pasoPago.hidden = true;
+
+            pasoConfirmacion.hidden = false;
+
+            actualizarEtapa(3);
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // VALIDAR Y CONFIRMAR PAGO CON TARJETA
+
+        formularioPago.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (!formularioPago.checkValidity()) {
+
+                formularioPago.reportValidity();
+
+                return;
+
+            }
+
+
+            const titularValido =
+                /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]+$/.test(
+                    titularTarjeta.value
+                );
+
+
+            const tarjetaValida =
+                numeroTarjeta.value.replace(/\s/g, "").length === 16;
+
+
+            const vencimientoValido =
+                /^(0[1-9]|1[0-2])\/\d{2}$/.test(
+                    vencimiento.value
+                );
+
+
+            const codigoValido =
+                /^\d{3,4}$/.test(codigo.value);
+
+
+            if (!titularValido) {
+
+                alert(
+                    "El titular debe contener únicamente letras y espacios."
+                );
+
+                titularTarjeta.focus();
+
+                return;
+
+            }
+
+
+            if (!tarjetaValida) {
+
+                alert(
+                    "Ingresá un número de tarjeta válido de 16 dígitos."
+                );
+
+                numeroTarjeta.focus();
+
+                return;
+
+            }
+
+
+            if (!vencimientoValido) {
+
+                alert(
+                    "Ingresá un vencimiento válido en formato MM/AA."
+                );
+
+                vencimiento.focus();
+
+                return;
+
+            }
+
+
+            if (!codigoValido) {
+
+                alert(
+                    "El código de seguridad debe tener 3 o 4 números."
+                );
+
+                codigo.focus();
+
+                return;
+
+            }
+
+
+            confirmarCompra("Tarjeta de crédito / débito");
+
+        });
+
+
+        // CONFIRMAR MERCADO PAGO O TRANSFERENCIA
+
+        botonPagoAlternativo.addEventListener("click", function() {
+
+            const metodoSeleccionado = document.querySelector(
+                'input[name="metodo-pago"]:checked'
+            ).value;
+
+
+            if (metodoSeleccionado === "mercadopago") {
+
+                confirmarCompra("Mercado Pago");
+
+            }
+
+            else if (metodoSeleccionado === "transferencia") {
+
+                confirmarCompra("Transferencia bancaria");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

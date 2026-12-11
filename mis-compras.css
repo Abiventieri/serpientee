@@ -1,0 +1,499 @@
+
+/* =========================================
+   MIS COMPRAS
+========================================= */
+
+.mis-compras-contenedor {
+    background-color: #000;
+    color: #fff;
+    min-height: 100vh;
+    padding-bottom: 80px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.mis-compras-contenedor *,
+.mis-compras-contenedor *::before,
+.mis-compras-contenedor *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   PORTADA
+========================================= */
+
+.compras-portada {
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #4D4DFF,
+        #3434B8,
+        #16164D
+    );
+}
+
+.compras-portada h1 {
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.compras-portada p {
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   HISTORIAL DE COMPRAS
+========================================= */
+
+.compras-historial {
+    width: 85%;
+    max-width: 1100px;
+    margin: 80px auto;
+    min-width: 0;
+}
+
+.compras-titulo {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.compras-titulo h2 {
+    font-size: 28px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.compras-titulo p {
+    color: #aaa;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   TARJETAS DE COMPRA
+========================================= */
+
+.compra-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    background-color: #101010;
+    border: 1px solid #343434;
+    margin-bottom: 25px;
+    padding: 30px;
+    transition: border 0.3s ease;
+}
+
+.compra-card:hover {
+    border-color: #4D4DFF;
+}
+
+
+/* Parte superior de la tarjeta */
+
+.compra-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #333;
+    min-width: 0;
+}
+
+.compra-identificacion {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.compra-numero {
+    font-size: 13px;
+    color: #aaa;
+    letter-spacing: 2px;
+    overflow-wrap: anywhere;
+}
+
+.compra-fecha {
+    font-size: 12px;
+    color: #777;
+    overflow-wrap: anywhere;
+}
+
+.compra-estado {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    background: linear-gradient(
+        135deg,
+        #4D4DFF,
+        #3434B8
+    );
+    padding: 8px 15px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+
+/* Contenido principal */
+
+.compra-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 25px 0;
+    min-width: 0;
+}
+
+.compra-evento {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 22px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.compra-evento h3 {
+    overflow-wrap: anywhere;
+}
+
+.compra-etiqueta {
+    color: #999;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.compra-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.compra-datos > div {
+    min-width: 0;
+}
+
+.compra-datos p {
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   DETALLE DESPLEGABLE
+========================================= */
+
+.compra-detalle {
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.compra-detalle summary {
+    cursor: pointer;
+    list-style: none;
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: color 0.3s ease;
+    min-width: 0;
+}
+
+.compra-detalle summary::-webkit-details-marker {
+    display: none;
+}
+
+.compra-detalle summary::after {
+    content: "+";
+    font-size: 22px;
+    color: #777;
+    flex-shrink: 0;
+}
+
+.compra-detalle[open] summary::after {
+    content: "−";
+    color: #4D4DFF;
+}
+
+.compra-detalle summary:hover {
+    color: #7777ff;
+}
+
+
+/* Información que aparece al desplegar */
+
+.detalle-contenido {
+    padding-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.detalle-contenido p {
+    font-size: 13px;
+    color: #bbb;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.detalle-contenido strong {
+    color: #fff;
+    font-weight: 600;
+}
+
+
+/* Entrada digital */
+
+.entrada-digital {
+    border: 1px dashed #4D4DFF;
+    background-color: #151525;
+    padding: 20px;
+    margin-top: 5px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.entrada-digital p {
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.entrada-digital strong {
+    color: #8888ff;
+}
+
+
+/* =========================================
+   BOTÓN VOLVER
+========================================= */
+
+.compras-volver {
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+    padding: 0 16px;
+}
+
+.compras-volver a {
+    display: inline-block;
+    max-width: 100%;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    border: 1px solid #4D4DFF;
+    padding: 15px 35px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+
+.compras-volver a:hover {
+    background: linear-gradient(
+        135deg,
+        #4D4DFF,
+        #3434B8
+    );
+    border-color: #4D4DFF;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .compras-historial {
+        width: 90%;
+        max-width: 1100px;
+    }
+
+    .compras-portada h1 {
+        font-size: 40px;
+    }
+
+    .compra-card {
+        padding: 25px;
+    }
+
+}
+
+
+/* =========================================
+   CELULAR
+========================================= */
+
+@media (max-width: 600px) {
+
+    .compras-portada {
+        min-height: 220px;
+        padding: 40px 15px;
+    }
+
+    .compras-portada h1 {
+        font-size: 29px;
+        letter-spacing: 3px;
+    }
+
+    .compras-portada p {
+        font-size: 11px;
+        letter-spacing: 2px;
+        line-height: 1.6;
+    }
+
+
+    /* HISTORIAL */
+
+    .compras-historial {
+        width: 92%;
+        max-width: 500px;
+        margin: 50px auto;
+    }
+
+    .compras-titulo {
+        margin-bottom: 30px;
+    }
+
+    .compras-titulo h2 {
+        font-size: 22px;
+        letter-spacing: 2px;
+    }
+
+    .compras-titulo p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+
+    /* TARJETAS */
+
+    .compra-card {
+        width: 100%;
+        padding: 18px;
+        margin-bottom: 20px;
+    }
+
+    .compra-superior {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .compra-identificacion {
+        width: 100%;
+    }
+
+    .compra-numero {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .compra-fecha {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .compra-estado {
+        font-size: 10px;
+        padding: 7px 10px;
+    }
+
+
+    /* EVENTO Y DATOS */
+
+    .compra-contenido {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 20px 0;
+    }
+
+    .compra-evento {
+        width: 100%;
+        font-size: 18px;
+        line-height: 1.4;
+        letter-spacing: 1px;
+    }
+
+    .compra-evento h3 {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    .compra-datos {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+
+    /* DETALLE */
+
+    .compra-detalle {
+        width: 100%;
+    }
+
+    .compra-detalle summary {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .detalle-contenido {
+        gap: 15px;
+    }
+
+    .detalle-contenido p {
+        font-size: 12px;
+    }
+
+    .entrada-digital {
+        padding: 15px;
+    }
+
+
+    /* BOTÓN VOLVER */
+
+    .compras-volver {
+        margin-top: 40px;
+    }
+
+    .compras-volver a {
+        padding: 14px 18px;
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+}

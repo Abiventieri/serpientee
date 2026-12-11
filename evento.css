@@ -1,0 +1,335 @@
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #000000;
+    color: #FFFFFF;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.evento-header {
+    width: 100%;
+    max-width: 1400px;
+    height: 90px;
+    margin: auto;
+    padding: 0 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.evento-logo img {
+    width: 120px;
+}
+
+.volver {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================
+   CONTENEDOR
+========================= */
+
+.evento-contenedor {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    padding: 80px 100px;
+}
+
+
+/* =========================
+   PORTADA
+========================= */
+
+.evento-portada {
+    padding: 70px 40px;
+    text-align: center;
+
+    background: linear-gradient(
+        120deg,
+        #4D4DFF,
+        #3434B8,
+        #16164D
+    );
+}
+
+.evento-etiqueta {
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.evento-portada h1 {
+    font-size: 55px;
+    letter-spacing: 7px;
+    margin-bottom: 25px;
+}
+
+.evento-linea {
+    width: 180px;
+    height: 3px;
+    background-color: #FFFFFF;
+    margin: 0 auto 25px auto;
+}
+
+.evento-fecha {
+    font-size: 20px;
+    letter-spacing: 4px;
+}
+
+
+/* =========================
+   DESCRIPCION
+========================= */
+
+.evento-descripcion {
+    padding: 80px 30px;
+}
+
+.evento-descripcion h2,
+.evento-compra h2 {
+    font-size: 32px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+.evento-descripcion p {
+    max-width: 850px;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   DATOS DEL EVENTO
+========================= */
+
+.evento-datos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+
+    background-color: #4D4DFF;
+    padding: 2px;
+}
+
+.dato {
+    background-color: #11111C;
+    padding: 35px;
+}
+
+.dato span {
+    color: #9691FF;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.dato p {
+    font-size: 20px;
+    margin-top: 12px;
+}
+
+
+/* =========================
+   COMPRA
+========================= */
+
+.evento-compra {
+    margin-top: 80px;
+    padding: 55px 40px;
+    text-align: center;
+
+    background-color: #11111C;
+    border-top: 3px solid #4D4DFF;
+}
+
+.evento-compra p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.evento-precio {
+    margin: 35px 0;
+}
+
+.evento-precio span {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #A9A5FF;
+}
+
+.evento-precio h3 {
+    font-size: 35px;
+    margin-top: 10px;
+}
+
+#boton-compra {
+    display: inline-block;
+    padding: 18px 45px;
+
+    background: linear-gradient(
+        90deg,
+        #4D4DFF,
+        #3434B8
+    );
+
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 15px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+#boton-compra:hover {
+    background: #FFFFFF;
+    color: #3434B8;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.evento-footer {
+    width: 100%;
+    padding: 30px;
+    border-top: 2px solid #4D4DFF;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.evento-footer p {
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.evento-footer a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+
+@media screen and (max-width: 1024px) {
+
+    .evento-contenedor {
+        padding: 60px 40px;
+    }
+
+    .evento-portada h1 {
+        font-size: 42px;
+    }
+
+}
+
+
+/* =========================
+   RESPONSIVE CELULAR
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    .evento-header {
+        height: 75px;
+        padding: 0 20px;
+    }
+
+    .evento-logo img {
+        width: 90px;
+    }
+
+    .volver {
+        font-size: 10px;
+    }
+
+    .evento-contenedor {
+        padding: 35px 20px;
+    }
+
+    .evento-portada {
+        padding: 55px 15px;
+    }
+
+    .evento-portada h1 {
+        font-size: 30px;
+        letter-spacing: 3px;
+    }
+
+    .evento-etiqueta {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .evento-fecha {
+        font-size: 15px;
+    }
+
+    .evento-descripcion {
+        padding: 55px 5px;
+    }
+
+    .evento-descripcion h2,
+    .evento-compra h2 {
+        font-size: 23px;
+        letter-spacing: 2px;
+    }
+
+    .evento-descripcion p {
+        font-size: 15px;
+    }
+
+    .evento-datos {
+        grid-template-columns: 1fr;
+    }
+
+    .dato {
+        padding: 25px;
+    }
+
+    .dato p {
+        font-size: 17px;
+    }
+
+    .evento-compra {
+        margin-top: 55px;
+        padding: 40px 20px;
+    }
+
+    #boton-compra {
+        width: 100%;
+        padding: 18px 10px;
+        font-size: 12px;
+    }
+
+    .evento-footer {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+}
